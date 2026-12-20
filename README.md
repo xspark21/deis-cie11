@@ -32,16 +32,16 @@ elegir las líneas antes de sumar; si no, sumarlas todas cuenta las mismas atenc
 ## Funcionamiento
 
 ```mermaid
-flowchart TD
+flowchart LR
     form[("Formulario del DEIS<br/>chile.csv")]:::fuente
     oms[("Tablas CIE-10 a CIE-11<br/>de la OMS")]:::fuente
     manual[("Códigos elegidos a mano<br/>decisiones.csv")]:::fuente
 
     form -->|"Neumonía (J12-J18)"| codigos["Código y capítulo CIE-11<br/>de cada categoría del rango"]:::paso
     oms --> codigos
-    codigos --> decision{{"¿Tiene un código elegido a mano?"}}:::pregunta
+    codigos --> decision{{"¿Tiene un código<br/>elegido a mano?"}}:::pregunta
     manual --> decision
-    decision -->|no| unico{{"¿Todo el rango lleva al mismo código?"}}:::pregunta
+    decision -->|no| unico{{"¿Todo el rango lleva<br/>al mismo código?"}}:::pregunta
     decision -->|sí| contraste["Contraste con el capítulo<br/>y el código de la OMS"]:::paso
     unico -->|sí| contraste
     unico -->|no| falta["Se interrumpe y muestra<br/>los códigos más frecuentes"]:::paso
@@ -50,6 +50,7 @@ flowchart TD
     classDef fuente fill:#0b2a4a,stroke:#8b8377,color:#ffffff
     classDef paso fill:#1c2530,stroke:#8b8377,color:#ffffff
     classDef pregunta fill:#1c2530,stroke:#e6e0d5,color:#ffffff
+
 ```
 
 Las tablas de la OMS se descargan solas, y cada código elegido a mano tiene su motivo escrito.
