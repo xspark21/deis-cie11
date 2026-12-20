@@ -334,6 +334,8 @@ Con la CIE-11 aplicada a todos los registros, las causas de urgencia de 2019 a 2
   - Departamento de Estadísticas e Información de Salud (DEIS). _Atenciones de urgencia: datos abiertos_, 2019–2026. Ministerio de Salud de Chile. #link("https://deis.minsal.cl/#datosabiertos")
 
   - Organización Mundial de la Salud. _CIE-11 para estadísticas de mortalidad y morbilidad_ y tablas de equivalencia con la CIE-10, versión 2026-01. #link("https://icd.who.int/browse/2026-01/mms")
+
+  - International Classification of Diseases, Eleventh Revision (ICD-11), World Health Organization (WHO) 2019, #link("https://icd.who.int/browse11"). Licensed under the Creative Commons Attribution-NoDerivatives 3.0 IGO licence (CC BY-ND 3.0 IGO).
 ]
 
 #pagebreak()

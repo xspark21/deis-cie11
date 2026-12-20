@@ -124,6 +124,7 @@ def mapear(
                 "cie10": texto(rangos(causa["glosa_origen"])),
                 "codigo_cie11": codigo,
                 "descripcion_cie11": titulos[codigo]["descripcion"] if es_causa else "-",
+                "uri": titulos[codigo]["uri"] if codigo in titulos else "-",
                 "capitulo": CAPITULOS[capitulo] if es_causa else "-",
                 "es_total": causa["es_total"],
                 "es_residual": causa["es_residual"],

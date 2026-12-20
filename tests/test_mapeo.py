@@ -19,8 +19,12 @@ PASO = pl.DataFrame(
     orient="row",
 )
 OMS = pl.DataFrame(
-    [("CA40", "Pneumonia", "12"), ("CA07.0", "Acute URI", "12"), ("12", "Respiratory", "12")],
-    schema=["codigo", "descripcion", "capitulo"],
+    [
+        ("CA40", "Pneumonia", "uri/CA40", "12"),
+        ("CA07.0", "Acute URI", "uri/CA07.0", "12"),
+        ("12", "Respiratory", "uri/12", "12"),
+    ],
+    schema=["codigo", "descripcion", "uri", "capitulo"],
     orient="row",
 )
 NEUMONIA = (5, "Neumonía", "Neumonía (J12-J18)", False, False)
@@ -111,6 +115,11 @@ def test_los_valores_propios_no_llevan_capitulo():
         0, named=True
     )
     assert (fila["codigo_cie11"], fila["capitulo"]) == ("NC", "-")
+
+
+def test_la_uri_corresponde_al_codigo():
+    filas = construir([NEUMONIA, (1, "Total", "TOTAL", True, False)], [(1, "OP00", "-", "motivo")])
+    assert filas["uri"].to_list() == ["uri/CA40", "-"]
 
 
 def test_sin_decision_muestra_los_candidatos():

@@ -1,8 +1,6 @@
 # deis-cie11
 
-El DEIS cuenta las atenciones de urgencia por línea de un formulario, como "IRA alta" o "Crisis hipertensiva", agrupadas
-según la CIE-10. Esta tabla le asigna a cada línea un código de la CIE-11, para comparar esas cifras con fuentes que ya
-la usan y seguir una misma serie desde 2019.
+El DEIS cuenta las atenciones de urgencia por línea de un formulario, como "IRA alta" o "Crisis hipertensiva", agrupadas según la CIE-10. Esta tabla le asigna a cada línea un código de la CIE-11, para comparar esas cifras con fuentes que ya la usan y seguir una misma serie desde 2019.
 
 | Línea del formulario | CIE-10 | CIE-11 | Capítulo | Precisión |
 |---|---|---|---|---|
@@ -11,9 +9,7 @@ la usan y seguir una misma serie desde 2019.
 | Influenza | J09-J11 | `1E32` | Infecciosas o parasitarias | Exacta |
 | Crisis obstructiva bronquial | J40-J46 | `CA2Z` | Sistema respiratorio | Proxy |
 
-La tabla completa está en [causas.csv](causas.csv), y el criterio de cada asignación, sus resultados y sus límites en la
-[metodología](docs/metodologia.pdf). El capítulo coincide con las equivalencias de la OMS en las 19 causas elegidas a
-mano que se pueden comparar, aunque cabe aclarar que las asignaciones son propias y están pendientes de revisión clínica.
+La tabla completa está en [causas.csv](causas.csv), y el criterio de cada signación, sus resultados y sus límites en la [metodología](docs/metodologia.pdf). El capítulo coincide con las equivalencias de la OMS en las 19 causas elegidas a mano que se pueden comparar, aunque cabe clarar que las asignaciones son propias y están pendientes de revisión clínica.
 
 ## Uso
 
@@ -26,8 +22,7 @@ causas = pl.read_csv("causas.csv")
 atenciones = registros.join(causas, on="IdCausa", how="left", validate="m:1")
 ```
 
-El formulario mezcla causas, subtotales, hospitalizaciones y datos de gestión en la misma columna, por lo que hay que
-elegir las líneas antes de sumar; si no, sumarlas todas cuenta las mismas atenciones más de una vez.
+El formulario mezcla causas, subtotales, hospitalizaciones y datos de gestión en la misma columna, por lo que hay que elegir las líneas antes de sumar; si no, sumarlas todas cuenta las mismas atenciones más de una vez.
 
 ## Funcionamiento
 
@@ -53,11 +48,13 @@ flowchart LR
 
 ```
 
-Las tablas de la OMS se descargan solas, y cada código elegido a mano tiene su motivo escrito.
+Las tablas de la OMS se descargan al ejecutar `make causas`, y el motivo de cada código elegido a mano está en `causas/decisiones.csv`.
 
-Un código asignado sin decisión manual se tiene que confirmar, porque el rango puede ser más general que la glosa: el de
-crisis hipertensiva lleva a hipertensión esencial. Para usar otro formulario con rangos CIE-10 se reemplazan los dos
-archivos de `causas/`, aunque hasta ahora solo se ha probado con el del DEIS.
+Si todo el rango lleva a un mismo código, este se asigna sin intervención, pero conviene revisarlo, ya que el rango puede ser más general que el nombre de la línea. Por ejemplo, "Crisis hipertensiva" usa I10, que en las tablas de la OMS
+corresponde a hipertensión esencial, por lo que su código se eligió a mano.
+
+Para usar otro formulario con rangos CIE-10 hay que reemplazar `chile.csv` y `decisiones.csv`, aunque hasta ahora solo
+se ha probado con el del DEIS.
 
 ## Instalación
 
@@ -91,5 +88,19 @@ deis-cie11/
 ├── build.py
 ├── casos.py
 ├── causas.csv
+├── LICENSE
 └── Makefile
 ```
+
+## Fuentes
+
+- Departamento de Estadísticas e Información de Salud (DEIS). *Atenciones de urgencia: datos abiertos*, 2019–2026.
+  Ministerio de Salud de Chile. <https://deis.minsal.cl/#datosabiertos>
+- International Classification of Diseases, Eleventh Revision (ICD-11), World Health Organization (WHO) 2019,
+  <https://icd.who.int/browse11>. Licensed under the Creative Commons Attribution-NoDerivatives 3.0 IGO licence
+  (CC BY-ND 3.0 IGO). Se usó la versión 2026-01 y sus tablas de equivalencia con la CIE-10.
+
+## Licencia
+
+El código está bajo licencia [MIT](LICENSE), que no cubre los datos. Los códigos y títulos de la CIE-11 son de la OMS y
+las glosas y cifras provienen del DEIS. Las equivalencias son propias y no cuentan con el respaldo de la OMS.

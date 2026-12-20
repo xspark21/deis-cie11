@@ -37,10 +37,15 @@ def paso(ruta: Path) -> pl.DataFrame:
 
 
 def codigos(ruta: Path) -> pl.DataFrame:
-    """Todos los códigos de la CIE-11, con su título y capítulo."""
+    """Todos los códigos de la CIE-11, con su título, URI y capítulo."""
     return (
         leer(ruta, "11To10MapToOneCategory.txt")
-        .select(codigo="icd11Code", descripcion="icd11Title", capitulo="icd11Chapter")
+        .select(
+            codigo="icd11Code",
+            descripcion="icd11Title",
+            uri="Linearization (release) URI",
+            capitulo="icd11Chapter",
+        )
         .filter(pl.col("codigo").str.len_chars() > 0)
         .with_columns(pl.col("descripcion").str.replace(r"^[-\s]+", ""))  # los guiones indican nivel
         .unique("codigo", maintain_order=True)
