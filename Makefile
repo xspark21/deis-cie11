@@ -1,31 +1,26 @@
-# Makefile — ICD-OMS
-BOLD := \033[1m
-RESET := \033[0m
+.DEFAULT_GOAL := ayuda
+.PHONY: ayuda instalar causas casos informe test formato todo
 
-.PHONY: help sync build clean
+ayuda:
+	@grep -hE '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
 
-help:
-	@printf "\n$(BOLD):: DEIS-CIE11$(RESET)\n\n"
+instalar:  ## dependencias
+	uv sync
 
-	@printf "  sync     sincroniza dependencias\n"
-	@printf "  build    ejecuta pipeline completo\n"
-	@printf "  clean    elimina archivos procesados\n"
-	@printf "\n"
+causas:  ## construye causas.csv
+	uv run build.py
 
-sync:
-	@printf "\n --> sincronizando entorno...\n"
-	@uv sync --quiet
+casos:  ## atenciones por causa, desde data
+	uv run casos.py
 
-build:
-	@printf ":: procesando tabla maestra ICD-11...\n"
-	@uv run python src/ingestion/master.py
+informe:  ## compila el PDF
+	typst compile --root . docs/metodologia.typ
 
-	@printf "\n :: construyendo resolvedor semántico...\n"
-	@uv run python src/ingestion/resolver.py
+test:  ## pruebas
+	uv run pytest -q
 
-	@printf "\n :: curando registros de urgencia...\n"
-	@uv run python src/ingestion/curator.py
+formato:  ## corrige estilo
+	uv run ruff check --fix .
+	uv run ruff format .
 
-clean:
-	@printf "\n --> eliminando archivos procesados...\n"
-	@rm -rf data/processed/*
+todo: test causas informe  ## pruebas, tabla e informe

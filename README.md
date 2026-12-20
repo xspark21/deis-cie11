@@ -1,78 +1,94 @@
-# DEIS-CIE11
+# deis-cie11
 
-Normalización de glosas operacionales del sistema de urgencias chileno (SADU/DEIS) hacia CIE-11.
+El DEIS cuenta las atenciones de urgencia por línea de un formulario, como "IRA alta" o "Crisis hipertensiva", agrupadas
+según la CIE-10. Esta tabla le asigna a cada línea un código de la CIE-11, para comparar esas cifras con fuentes que ya
+la usan y seguir una misma serie desde 2019.
 
-El objetivo del proyecto es construir un puente reproducible entre las categorías
-históricas usadas por DEIS y la estructura vigente de la OMS bajo CIE-11,
-permitiendo trabajar series de urgencia con una codificación internacional consistente.
+| Línea del formulario | CIE-10 | CIE-11 | Capítulo | Precisión |
+|---|---|---|---|---|
+| Neumonía | J12-J18 | `CA40` | Sistema respiratorio | Exacta |
+| Accidente vascular encefálico | I60-I66, I67.8-I67.9, I69 | `8B20` | Sistema nervioso | Exacta |
+| Influenza | J09-J11 | `1E32` | Infecciosas o parasitarias | Exacta |
+| Crisis obstructiva bronquial | J40-J46 | `CA2Z` | Sistema respiratorio | Proxy |
 
-El repositorio contiene únicamente el pipeline de estandarización.  
-El análisis epidemiológico y los datasets derivados viven en un repositorio separado.
-
-## Qué genera
-
-A partir del archivo oficial de CIE-11 MMS y un consolidado histórico de
-urgencias DEIS (2019–2025), el pipeline produce tres tablas:
-
-| Archivo | Descripción |
-|---|---|
-| `icd11_master.parquet` | Tabla maestra ICD-11 MMS (35.679 códigos codificables) |
-| `deis_to_icd11_resolver.parquet` | Diccionario glosa DEIS → código CIE-11 |
-| `emergency_care_curated.parquet` | Dataset curado con glosas normalizadas y mapeadas |
-
-Cobertura observada sobre ~55M registros:
-
-| Precisión semántica | Registros | % |
-|---|---|---|
-| Exacta | 30.201.941 | 54.3% |
-| Agregada | 18.386.445 | 33.0% |
-| Proxy | 7.071.379 | 12.7% |
-
-## Criterio de mapeo
-
-El resolver distingue tres niveles:
-
-- **Exacta** → equivalencia clínica directa
-- **Agregada** → el formulario SADU solo entrega nivel de capítulo o grupo
-- **Proxy** → mejor aproximación disponible cuando no existe equivalencia uno a uno
-
-Algunos diagnósticos cambian de capítulo entre CIE-10 y CIE-11.
-Por ejemplo:
-
-- ACV pasa desde circulatorio a neurológico
-- Influenza pasa desde respiratorio a enfermedades infecciosas
-- COVID-19 queda bajo “Codes for special purposes”
-
-Esos casos quedan marcados mediante `riesgo_quiebre_serie`
-para evitar comparaciones históricas incorrectas.
-
-El detalle metodológico está documentado en `metodologia.md`.
+La tabla completa está en [causas.csv](causas.csv), y el criterio de cada asignación, sus resultados y sus límites en la
+[metodología](docs/metodologia.pdf). El capítulo coincide con las equivalencias de la OMS en las 19 causas elegidas a
+mano que se pueden comparar, aunque cabe aclarar que las asignaciones son propias y están pendientes de revisión clínica.
 
 ## Uso
 
-```bash
-git clone https://github.com/xspark21/deis-cie11.git
-cd deis-cie11
+Se une a los registros del DEIS por el número de línea, `IdCausa`:
 
-# para sincronizar las dependencias
-uv sync
-# pipeline completo
-make build
+```python
+import polars as pl
+
+causas = pl.read_csv("causas.csv")
+atenciones = registros.join(causas, on="IdCausa", how="left", validate="m:1")
 ```
-O ejecutar cada etapa manualmente:
+
+El formulario mezcla causas, subtotales, hospitalizaciones y datos de gestión en la misma columna, por lo que hay que
+elegir las líneas antes de sumar; si no, sumarlas todas cuenta las mismas atenciones más de una vez.
+
+## Funcionamiento
+
+```mermaid
+flowchart TD
+    form[("Formulario del DEIS<br/>chile.csv")]:::fuente
+    oms[("Tablas CIE-10 a CIE-11<br/>de la OMS")]:::fuente
+    manual[("Códigos elegidos a mano<br/>decisiones.csv")]:::fuente
+
+    form -->|"Neumonía (J12-J18)"| codigos["Código y capítulo CIE-11<br/>de cada categoría del rango"]:::paso
+    oms --> codigos
+    codigos --> decision{{"¿Tiene un código elegido a mano?"}}:::pregunta
+    manual --> decision
+    decision -->|no| unico{{"¿Todo el rango lleva al mismo código?"}}:::pregunta
+    decision -->|sí| contraste["Contraste con el capítulo<br/>y el código de la OMS"]:::paso
+    unico -->|sí| contraste
+    unico -->|no| falta["Se interrumpe y muestra<br/>los códigos más frecuentes"]:::paso
+    contraste --> tabla(["causas.csv"]):::fuente
+
+    classDef fuente fill:#0b2a4a,stroke:#8b8377,color:#ffffff
+    classDef paso fill:#1c2530,stroke:#8b8377,color:#ffffff
+    classDef pregunta fill:#1c2530,stroke:#e6e0d5,color:#ffffff
+```
+
+Las tablas de la OMS se descargan solas, y cada código elegido a mano tiene su motivo escrito.
+
+Un código asignado sin decisión manual se tiene que confirmar, porque el rango puede ser más general que la glosa: el de
+crisis hipertensiva lleva a hipertensión esencial. Para usar otro formulario con rangos CIE-10 se reemplazan los dos
+archivos de `causas/`, aunque hasta ahora solo se ha probado con el del DEIS.
+
+## Instalación
+
+Requiere [uv](https://github.com/astral-sh/uv), make y [typst](https://typst.app).
+
 ```bash
-uv run src/ingestion/master.py
-uv run src/ingestion/resolver.py
-uv run src/ingestion/curator.py
+make instalar
+make todo
 ```
-## Requisitos
-- Python ≥ 3.14
-- uv
-- Archivo OMS:
-  `data/raw/LinearizationMiniOutput-MMS-en.xlsx`
-- Dataset consolidado DEIS:
-  `data/raw/urgencias_deis_2019_2025.parquet`
-## Fuentes
-- OMS — CIE-11 MMS Linearization: https://icd.who.int/browse/2024-01/mms
-- DEIS — Atenciones de Urgencia: https://deis.minsal.cl/#datosabiertos
-- Manual de Registro SADU v1.1 — DEIS, diciembre 2020
+
+Las atenciones que cita la metodología ya están en `docs/casos.csv`, así que no hay que calcularlas. Para actualizarlas,
+se descargan los archivos anuales del [DEIS](https://deis.minsal.cl/#datosabiertos) en `data/` y se ejecuta
+`make casos`.
+
+## Estructura
+
+```bash
+deis-cie11/
+├── causas/
+│   ├── chile.csv
+│   └── decisiones.csv
+├── docs/
+│   ├── casos.csv
+│   ├── metodologia.pdf
+│   └── metodologia.typ
+├── src/
+│   ├── glosas.py
+│   ├── mapeo.py
+│   └── oms.py
+├── tests/
+├── build.py
+├── casos.py
+├── causas.csv
+└── Makefile
+```

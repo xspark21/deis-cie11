@@ -1,0 +1,29 @@
+IdCausa,codigo,precision,motivo
+1,OP00,-,Dato de gestión
+10,CA07.0,Exacta,"CA07.0 es la infección respiratoria alta sin sitio especificado, dato que el formulario no informa, mientras que CA00 es solo el resfrío común"
+4,1E32,Exacta,"1E32 es la influenza sin virus identificado, ya que el formulario no lo informa y 1E30 exige conocerlo"
+3,CA4Z,Proxy,"El formulario cuenta juntas la bronquitis, CA42, y la bronquiolitis, CA41, por lo que se usa el código de las infecciones pulmonares, aunque ese grupo abarque también la neumonía y J22, de las líneas 5 y 6"
+11,CA2Z,Proxy,"La línea reúne asma, bronquitis crónica, enfisema y EPOC, y CA23 nombra solo el asma. De las enfermedades respiratorias bajas que abarca CA2Z quedan fuera las bronquiectasias, J47, que están en la línea 6"
+6,CB7Z,Proxy,"CB7Z abarca las enfermedades respiratorias infecciosas y no infecciosas, como la línea, que reúne las que no tienen una propia. CA4Z dejaría fuera las no infecciosas"
+13,BA41,Exacta,"BA41 es el infarto agudo que nombra la glosa, aunque el rango agregue el infarto subsiguiente, BA42"
+14,8B20,Exacta,"8B20 es el accidente vascular sin informar si es isquémico o hemorrágico, a diferencia de 8B2Z, que incluye enfermedad cerebrovascular sin ACV"
+15,BA03,Exacta,"BA03 es la crisis hipertensiva que nombra la glosa, y se prefirió a BA00, la hipertensión esencial, que es adonde lleva el rango I10.X"
+16,BC9Z,Proxy,"BC9Z reúne las arritmias cardíacas sin informar el tipo, y se usa porque ningún código de ese grupo corresponde a una arritmia grave en general"
+17,BE2Y,Proxy,"Es una línea residual, con las enfermedades circulatorias que no tienen línea propia, y BE2Y es el código residual de ese capítulo"
+19,PA0Z,Exacta,"PA0Z reúne los accidentes de tránsito sin informar el tipo de usuario, que PA00 a PA09 separan en peatón, ciclista, auto, bus y otros"
+20,PL2Z,Proxy,"Es una línea residual de causas externas, por lo que PL2Z resulta más amplio, al abarcar también tránsito, quemaduras y autolesiones. NB9Z es una zona del cuerpo y no una causa"
+35,PD3Z,Exacta,"PD3Z reúne las lesiones autoinfligidas sin informar el mecanismo, y no supone una intención suicida, como sí lo hace MB23.S"
+43,PB1Z,Proxy,"PB1Z reúne la exposición a fuego, calor y objetos calientes, donde la OMS ubica también el humo, pero es más amplio que la glosa porque incluye el frío. ND9Z nombra solo la quemadura de la piel"
+37,MB26.A,Exacta,"MB26.A es la ideación suicida que nombra la glosa, mientras que el rango, R45.8, lleva a MB2Y, que reúne otros síntomas mentales"
+38,6C4Z,Exacta,"6C4Z reúne los trastornos por uso de sustancias sin informar cuál, que 6C40 a 6C4H separan en alcohol, cannabis, cocaína y otras"
+39,6A8Z,Exacta,"El formulario no informa el tipo de trastorno del humor, y 6A8Z abarca tanto los bipolares, 6A6Z, como los depresivos, 6A7Z"
+40,6E8Z,Proxy,"6E8Z es el código más específico que contiene a la vez ansiedad, estrés y somatomorfos, aunque para eso abarque todos los trastornos mentales, ya que 6B0Z es solo la ansiedad"
+41,6E8Y,Proxy,"Es una línea residual, con los trastornos mentales que no tienen línea propia, y 6E8Y es el código residual de ese capítulo"
+29,1A40.Z,Exacta,"1A40.Z es la gastroenteritis infecciosa sin agente especificado, dato que el formulario no informa, mientras que 1A0Z es solo la bacteriana"
+21,NC,Agregada,Reúne lo que no está en otra línea y no corresponde a un capítulo
+25,OP00,-,Dato de gestión
+8,NC,Agregada,Reúne lo que no está en otra línea y no corresponde a un capítulo
+24,OP00,-,Dato de gestión
+27,OP00,-,Dato de gestión
+28,OP00,-,Dato de gestión
+34,OP00,-,Dato de gestión

@@ -1,0 +1,42 @@
+IdCausa,glosa,glosa_origen,es_total,es_residual
+1,Total atenciones de urgencia,SECCIÓN 1. TOTAL ATENCIONES DE URGENCIA,true,false
+2,Total causas sistema respiratorio,TOTAL CAUSA SISTEMA RESPIRATORIO (J00-J98),true,false
+10,IRA alta,IRA Alta (J00-J06),false,false
+4,Influenza,Influenza (J09-J11),false,false
+5,Neumonía,Neumonía (J12-J18),false,false
+3,Bronquitis/bronquiolitis aguda,Bronquitis/bronquiolitis aguda (J20-J21),false,false
+11,Crisis obstructiva bronquial,Crisis obstructiva bronquial (J40-J46),false,false
+6,Otra causa respiratoria,"Otra causa respiratoria no contenidas en las categorías anteriores (J22, J30-J39, J47, J60-J98)",false,true
+30,"COVID-19, virus identificado","TOTAL ATENCIONES POR COVID-19, Virus Identificado U07.1",false,false
+31,"COVID-19, virus no identificado",TOTAL ATENCIONES POR COVID-19 Virus no Identificado U07.2,false,false
+12,Total causas sistema circulatorio,TOTAL ATENCIONES POR CAUSA SISTEMA CIRCULATORIO (I00-I99),true,false
+13,Infarto agudo miocardio,Infarto agudo miocardio (I21-I22),false,false
+14,Accidente vascular encefálico,"Accidente vascular encefálico (I60-I66, I67.8-I67.9, I69)",false,false
+15,Crisis hipertensiva,Crisis hipertensiva (I10.X),false,false
+16,Arritmia grave,"Arritmia grave (I44-I46.0, I46.9-I49)",false,false
+17,Otras causas circulatorias,"Otras causas circulatorias no contenidas en las categorías anteriores (I00-I09, I11-I15, I20, I23-I28, I30-I42, I50-I52, I67.0-I67.7 e I70-I99)",false,true
+18,Total traumatismos y envenenamientos,TOTAL ATENCIONES POR TRAUMATISMOS Y ENVENAMIENTOS (S00-T98),true,false
+19,Accidentes del tránsito,Lesiones por Accidentes del tránsito (Causa Externa V01-V89),false,false
+20,Otras causas externas,"Lesiones por otras causas externas no contenidas en las categorías anteriores (Causa Externa V90-W99, X20-X59, X85-Y98)",false,true
+35,Lesiones autoinfligidas intencionalmente,Lesiones Autoinflingidas Intencionalmente (Causa Externa X60-X84),false,false
+43,"Quemaduras, exposición al humo, fuego y calor","Lesiones por Quemaduras, exposición al humo, fuego, llamas, contacto con calor y sustancias calientes (Causa Externa X00-X19)",false,false
+36,Total causas de trastornos mentales,TOTAL ATENCIONES POR CAUSA DE TRASTORNOS MENTALES (F00-F99),true,false
+37,Ideación suicida,Ideación suicida (R45.8),false,false
+38,Trastornos por uso de sustancias psicoactivas,Trastornos mentales y del comportamiento debidos al uso de sustancias psicoactivas (F10-F19),false,false
+39,Trastornos del humor,Trastornos del Humor (Afectivos) (F30-F39),false,false
+40,"Trastornos neuróticos, por estrés y somatomorfos","Trastornos neuróticos, trastornos relacionados con el estrés y trastornos somatomorfos (F40-F48)",false,false
+41,Otros trastornos mentales,Otros trastornos mentales no contenidos en las categorías anteriores,false,true
+29,Diarrea aguda,TOTAL ATENCIONES POR DIARREA AGUDA (A00-A09),false,false
+21,Total demás causas,TOTAL ATENCIONES POR OTRAS CAUSAS (No contenidas en las causas anteriores),true,true
+25,Total de hospitalizaciones,SECCIÓN 2. TOTAL HOSPITALIZACIONES POR GRUPO DE CAUSA,true,false
+7,"Hospitalizaciones, sistema respiratorio",Causas sistema respiratorio (J00-J98),true,false
+32,"Hospitalizaciones, COVID-19, virus identificado","Por covid-19, virus identificado U07.1",false,false
+33,"Hospitalizaciones, COVID-19, virus no identificado","Por covid-19, virus no identificado U07.2",false,false
+22,"Hospitalizaciones, sistema circulatorio",Causas sistema circulatorio (I00-I99),true,false
+23,"Hospitalizaciones, traumatismos y envenenamientos",Causas por traumatismos y envenenamientos (S00-T98),true,false
+42,"Hospitalizaciones, trastornos mentales",Causa por trastornos mentales (F00-F99),true,false
+8,"Hospitalizaciones, demás causas",Por otras causas no contenidas en las causas anteriores,true,true
+24,Cirugías de urgencia,CIRUGÍAS DE URGENCIA,true,false
+27,Pacientes en espera de hospitalización,Pacientes en espera de hospitalización,false,false
+28,Pacientes que esperan cama menos de 12 horas,Pacientes en espera de hospitalización que esperan menos de 12 horas para ser trasladados a cama hospitalaria,false,false
+34,Total demanda,TOTAL DEMANDA,true,false
